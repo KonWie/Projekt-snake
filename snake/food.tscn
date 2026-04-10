@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ca11d80nr768n"]
+
+[ext_resource type="Script" uid="uid://dd5fsvdxeksoy" path="res://food.gd" id="1_8txok"]
+[ext_resource type="Texture2D" uid="uid://dkgv0ssai2vcu" path="res://apple.png" id="2_pohk7"]
+
+[node name="Food" type="Node2D" unique_id=1178533012]
+script = ExtResource("1_8txok")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1451751785]
+texture = ExtResource("2_pohk7")
+centered = false
