@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cybg413dhj0v0"]
+
+[ext_resource type="Script" uid="uid://culaa85yrytur" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://v65dfosqrfdi" path="res://Tilemap_color1.png" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://c2cuo7002f2y" path="res://snake_segment.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://ok7xv2xv4a8a" path="res://hud.tscn" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://dkgv0ssai2vcu" path="res://apple.png" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dxyhyt5ohpjy5" path="res://game_over_menu.tscn" id="6_7mycd"]
+
+[node name="Main" type="Node" unique_id=1046010271]
+script = ExtResource("1_h2yge")
+snake_scene = ExtResource("2_lquwl")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1993632017]
+position = Vector2(399.9375, 399.875)
+scale = Vector2(4.1673174, 4.1679688)
+texture = ExtResource("2_1bvp3")
+region_enabled = true
+region_rect = Rect2(320, 0, 192, 192)
+
+[node name="Hud" parent="." unique_id=1876892909 instance=ExtResource("3_lquwl")]
+
+[node name="MoveTimer" type="Timer" parent="." unique_id=676171467]
+wait_time = 0.1
+
+[node name="Food" type="Sprite2D" parent="." unique_id=2063225160]
+position = Vector2(25, 25)
+texture = ExtResource("5_lquwl")
+
+[node name="GameOverMenu" parent="." unique_id=1666618392 instance=ExtResource("6_7mycd")]
+process_mode = 2
+
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
+[connection signal="restart" from="GameOverMenu" to="." method="_on_game_over_menu_restart"]
