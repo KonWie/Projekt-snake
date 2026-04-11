@@ -5,7 +5,7 @@ var score : int
 var game_started : bool = false 
 
 var cells : int = 20
-var cell_size : int = 50
+var cell_size : int = 40
 
 var food_pos : Vector2
 var regen_food : bool = true

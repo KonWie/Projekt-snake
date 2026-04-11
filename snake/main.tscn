@@ -12,7 +12,7 @@ script = ExtResource("1_h2yge")
 snake_scene = ExtResource("2_lquwl")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1993632017]
-position = Vector2(399.9375, 399.875)
+position = Vector2(500, 550)
 scale = Vector2(4.1673174, 4.1679688)
 texture = ExtResource("2_1bvp3")
 region_enabled = true
@@ -25,6 +25,7 @@ wait_time = 0.1
 
 [node name="Food" type="Sprite2D" parent="." unique_id=2063225160]
 position = Vector2(25, 25)
+scale = Vector2(2, 2)
 texture = ExtResource("5_lquwl")
 
 [node name="GameOverMenu" parent="." unique_id=1666618392 instance=ExtResource("6_7mycd")]
