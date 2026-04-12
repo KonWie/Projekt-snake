@@ -12,6 +12,7 @@ script = ExtResource("1_h2yge")
 snake_scene = ExtResource("2_lquwl")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1993632017]
+texture_filter = 1
 position = Vector2(500, 550)
 texture = ExtResource("3_7mycd")
 region_rect = Rect2(320, 0, 192, 192)
