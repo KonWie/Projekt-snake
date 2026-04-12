@@ -8,7 +8,7 @@ var cells : int = 20
 var cell_size : int = 40
 
 var food_pos : Vector2
-var food2_pos : Vector2   # 🍒 WIŚNIA
+var food2_pos : Vector2
 
 var regen_food : bool = true
 
@@ -37,7 +37,7 @@ func new_game():
 	can_move = true
 	generate_snake()
 	move_food()
-	move_food2() # 🍒
+	move_food2()
 
 func generate_snake():
 	old_data.clear()
@@ -106,17 +106,17 @@ func check_self_eaten():
 		if snake_data[0] == snake_data[i]:
 			end_game()
 
-# 🍽️ JEDZENIE
+
 func check_food_eaten():
 
-	# 🍎 JABŁKO (+1)
+	
 	if snake_data[0] == food_pos:
 		score += 1
 		$Hud.get_node("ScoreLabel").text = "Score: " + str(score)
 		add_segment(old_data[-1])
 		move_food()
 
-	# 🍒 WIŚNIA (+2)
+	
 	if snake_data[0] == food2_pos:
 		score += 2
 		$Hud.get_node("ScoreLabel").text = "Score: " + str(score)
@@ -126,7 +126,7 @@ func check_food_eaten():
 
 		move_food2()
 
-# 🍎
+
 func move_food():
 	while regen_food:
 		regen_food = false
@@ -142,7 +142,7 @@ func move_food():
 	$Food.position = (food_pos * cell_size)
 	regen_food = true
 
-# 🍒
+
 func move_food2():
 	var valid = false
 	while not valid:
