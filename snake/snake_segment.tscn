@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://c2cuo7002f2y"]
 
+[ext_resource type="Script" uid="uid://d3v8li1sd4pwt" path="res://snake_segment.gd" id="1_40ikg"]
+[ext_resource type="Texture2D" uid="uid://byknhq20aun7k" path="res://wenrzyskora.png" id="2_2i8bd"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_orpmj"]
 bg_color = Color(0.05490196, 0.7137255, 0, 1)
 border_width_left = 1
@@ -16,3 +19,8 @@ corner_radius_bottom_left = 15
 offset_right = 50.0
 offset_bottom = 50.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_orpmj")
+script = ExtResource("1_40ikg")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2122100479]
+texture = ExtResource("2_2i8bd")
+centered = false
