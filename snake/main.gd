@@ -8,6 +8,8 @@ var cells : int = 20
 var cell_size : int = 40
 
 var food_pos : Vector2
+var food2_pos : Vector2   # 🍒 WIŚNIA
+
 var regen_food : bool = true
 
 var old_data : Array
@@ -35,6 +37,7 @@ func new_game():
 	can_move = true
 	generate_snake()
 	move_food()
+	move_food2() # 🍒
 
 func generate_snake():
 	old_data.clear()
@@ -46,7 +49,7 @@ func generate_snake():
 func add_segment(pos):
 	snake_data.append(pos)
 	var SnakeSegment = snake_scene.instantiate()
-	SnakeSegment.position = (pos * cell_size) + Vector2(0, cell_size)
+	SnakeSegment.position = (pos * cell_size)
 	add_child(SnakeSegment)
 	snake.append(SnakeSegment)
 
@@ -55,7 +58,6 @@ func _process(_delta):
 	
 func move_snake():
 	if can_move:
-		
 		if Input.is_action_just_pressed("move_down") and move_direction != up:
 			move_direction = down
 			can_move = false
@@ -81,19 +83,20 @@ func start_game():
 	game_started = true
 	$MoveTimer.start()
 
-
 func _on_move_timer_timeout():
 	can_move = true
 	old_data = [] + snake_data
 	snake_data[0] += move_direction
+
 	for i in range(len(snake_data)):
 		if i > 0:
 			snake_data[i] = old_data[i - 1]
-		snake[i].position = (snake_data[i] * cell_size) + Vector2(0, cell_size)
+		snake[i].position = (snake_data[i] * cell_size)
+
 	check_out_of_bounds()
 	check_self_eaten()
 	check_food_eaten()
-	
+
 func check_out_of_bounds():
 	if snake_data[0].x < 0 or snake_data[0].x > cells - 1 or snake_data[0].y < 0 or snake_data[0].y > cells - 1:
 		end_game()
@@ -102,28 +105,64 @@ func check_self_eaten():
 	for i in range(1, len(snake_data)):
 		if snake_data[0] == snake_data[i]:
 			end_game()
-			
+
+# 🍽️ JEDZENIE
 func check_food_eaten():
+
+	# 🍎 JABŁKO (+1)
 	if snake_data[0] == food_pos:
 		score += 1
-		$Hud.get_node("ScoreLabel").text = "Score: " +str(score)
+		$Hud.get_node("ScoreLabel").text = "Score: " + str(score)
 		add_segment(old_data[-1])
 		move_food()
+
+	# 🍒 WIŚNIA (+2)
+	if snake_data[0] == food2_pos:
+		score += 2
+		$Hud.get_node("ScoreLabel").text = "Score: " + str(score)
+
+		add_segment(old_data[-1])
+		add_segment(old_data[-1])
+
+		move_food2()
+
+# 🍎
 func move_food():
 	while regen_food:
 		regen_food = false
 		food_pos = Vector2(randi_range(0, cells - 1), randi_range(0, cells - 1))
+
 		for i in snake_data:
 			if food_pos == i:
 				regen_food = true
-	$Food.position = (food_pos * cell_size)+ Vector2(0, cell_size)
+
+		if food_pos == food2_pos:
+			regen_food = true
+
+	$Food.position = (food_pos * cell_size)
 	regen_food = true
+
+# 🍒
+func move_food2():
+	var valid = false
+	while not valid:
+		valid = true
+		food2_pos = Vector2(randi_range(0, cells - 1), randi_range(0, cells - 1))
+
+		for i in snake_data:
+			if food2_pos == i:
+				valid = false
+
+		if food2_pos == food_pos:
+			valid = false
+
+	$Food2.position = (food2_pos * cell_size)
+
 func end_game():
 	$GameOverMenu.show()
 	$MoveTimer.stop()
 	game_started = false
 	get_tree().paused = true
-
 
 func _on_game_over_menu_restart() -> void:
 	new_game()

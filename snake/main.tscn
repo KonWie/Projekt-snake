@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ok7xv2xv4a8a" path="res://hud.tscn" id="3_lquwl"]
 [ext_resource type="Texture2D" uid="uid://dkgv0ssai2vcu" path="res://apple.png" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://dxyhyt5ohpjy5" path="res://game_over_menu.tscn" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://vxw8r01n6bfa" path="res://cherry.png" id="6_272bh"]
 
 [node name="Main" type="Node" unique_id=1046010271]
 script = ExtResource("1_h2yge")
@@ -13,7 +14,8 @@ snake_scene = ExtResource("2_lquwl")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1993632017]
 texture_filter = 1
-position = Vector2(500, 550)
+position = Vector2(404.50003, 425.50003)
+scale = Vector2(10.137502, 10.612501)
 texture = ExtResource("3_7mycd")
 region_rect = Rect2(320, 0, 192, 192)
 
@@ -25,6 +27,11 @@ wait_time = 0.1
 [node name="Food" type="Sprite2D" parent="." unique_id=2063225160]
 position = Vector2(25, 25)
 texture = ExtResource("5_lquwl")
+centered = false
+
+[node name="Food2" type="Sprite2D" parent="." unique_id=2085944438]
+position = Vector2(25, 25)
+texture = ExtResource("6_272bh")
 centered = false
 
 [node name="GameOverMenu" parent="." unique_id=1666618392 instance=ExtResource("6_7mycd")]
