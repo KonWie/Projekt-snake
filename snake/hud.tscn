@@ -8,10 +8,11 @@ bg_color = Color(0.030061355, 0.20398715, 0.18797803, 1)
 [node name="Hud" type="CanvasLayer" unique_id=1876892909]
 
 [node name="ScorePanel" type="Panel" parent="." unique_id=1379713360]
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = -1.0
-offset_right = -1.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_right = 65.0
 offset_bottom = 54.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_64ctp")
